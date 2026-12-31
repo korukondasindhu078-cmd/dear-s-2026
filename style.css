@@ -1,6 +1,5 @@
-@font-face{font-family:Sans;src:url(font400.otf) format("opentype");font-weight:400;font-display:swap}
-@font-face{font-family:Sans;src:url(font600.otf) format("opentype");font-weight:600;font-display:swap}
-@font-face{font-family:Sans;src:url(font900.otf) format("opentype");font-weight:900;font-display:swap}
+@font-face{font-family:Title;src:url(title.ttf);font-display:block}
+@font-face{font-family:Sans;src:url(text.ttf);font-display:swap}
 :root{color-scheme:dark;--white:#fff;--sans:Sans,"Helvetica Neue",Roboto,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#000;color:var(--white);font:400 18px/1.45 var(--sans)}
@@ -9,12 +8,12 @@ section.on{opacity:1;visibility:visible}
 button{font:600 17px var(--sans);color:#fff;background:none;cursor:pointer}
 button:focus-visible{outline:2px solid var(--white)}
 #title button{border:1px solid #ffffff55;border-radius:4px;padding:44px 26px;max-width:100%}
-#title b{display:block;white-space:nowrap;font:600 clamp(46px,15vw,104px)/1.1 var(--sans)}
+#title b{display:block;white-space:nowrap;font:400 clamp(58px,19vw,120px)/1.1 Title,Impact,sans-serif}
 #title span{display:block;margin-top:14px;font-weight:600;font-size:16px;letter-spacing:.12em}
 #title button:disabled{opacity:.5}
 #intro{perspective:700px}
 #glow{position:absolute;inset:0;background:radial-gradient(circle,#6d0014aa,transparent 62%);opacity:0}
-#emblem{position:relative;display:flex;flex-wrap:wrap;justify-content:center;width:100%;transform-style:preserve-3d;font:900 min(23vw,150px)/1.05 var(--sans)}
+#emblem{position:relative;display:flex;flex-wrap:wrap;justify-content:center;width:100%;transform-style:preserve-3d;font:400 min(34vw,210px)/1.02 Title,Impact,sans-serif;letter-spacing:.02em}
 #emblem .w{flex-basis:100%;display:flex;justify-content:center;transform-style:preserve-3d}
 #emblem .l{position:relative;display:block;transform-style:preserve-3d;opacity:0}
 #emblem i{position:absolute;left:0;top:0;font-style:normal;color:#4a000c}
@@ -29,3 +28,24 @@ button:focus-visible{outline:2px solid var(--white)}
 #film.cap #line{top:84%;font-size:clamp(22px,5.8vw,32px)}
 #wait{position:fixed;z-index:9;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:22px;height:22px;margin-left:-11px;border:2px solid #fff3;border-top-color:#fff;border-radius:50%;animation:turn 1s linear infinite}
 #wait[hidden]{display:none}@keyframes turn{to{transform:rotate(360deg)}}
+#line{transition:opacity .45s}
+#stage video{transition:opacity .12s}
+#end{margin-top:28px;display:block;color:#fff;border:1px solid #fff6;border-radius:4px;padding:14px 24px;text-decoration:none;position:absolute;left:50%;top:66%;translate:-50% 0;white-space:nowrap}
+#end[hidden]{display:none}
+#cold,#main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#film{padding:0}
+#end{top:auto;bottom:calc(8% + env(safe-area-inset-bottom,0px))}
+#again{position:absolute;inset:auto 0 45%;margin:auto;width:max-content;padding:12px 22px;border:1px solid #fff6}
+#again[hidden]{display:none}
+
+.page h1{font:400 clamp(30px,9vw,56px)/1.5 var(--sans);letter-spacing:.01em}
+#begin{margin-top:48px;border:1px solid #fff7;border-radius:4px;padding:14px 38px}
+#ps{font:400 clamp(26px,7.4vw,42px)/1.4 var(--sans);opacity:0;transition:opacity .8s}
+#post,#closing{transition:opacity 2s,visibility 2s}
+#scene{position:absolute;inset:0;background:url(garden-bg.jpg) center top/cover;opacity:0;transition:opacity 4s}
+#lights i{position:absolute;bottom:-20px;width:var(--s);height:calc(var(--s)*1.3);border-radius:45%;background:#ffd48a;box-shadow:0 0 14px 5px #ffab4a88;opacity:0;animation:lift linear forwards}
+@keyframes lift{12%{opacity:.95}100%{transform:translateY(-92vh);opacity:.5}}
+#enter{position:absolute;bottom:calc(9% + env(safe-area-inset-bottom,0px));color:#fff;border:1px solid #fff7;border-radius:4px;padding:13px 22px;background:#0007;text-decoration:none}
+#enter[hidden]{display:none}
+#dawn.leaving #lights,#dawn.leaving #enter{opacity:0;transition:opacity 1s}
+@media (prefers-reduced-motion:reduce){#lights{display:none}}
