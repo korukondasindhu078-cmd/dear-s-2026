@@ -5,7 +5,7 @@ const show=id=>document.querySelectorAll("section").forEach(s=>s.classList.toggl
 const wait=s=>new Promise(r=>{let t=0,last=performance.now();(function tick(now){if(!document.hidden)t+=Math.min(now-last,100)/1000;last=now;t>=s?r():requestAnimationFrame(tick)})(last)});
 try{navigator.audioSession.type="playback"}catch(e){}
 const sting=new Audio("in.mp3");sting.preload="auto";
-const cold=$("cold"),main=$("main");
+const main=$("main");
 const play=()=>{sting.currentTime=0;sting.play().catch(()=>{})};
 async function intro(){const box=$("emblem");box.innerHTML="";const letters=[];
 for(const word of ["DEAR","S"]){const w=box.appendChild(document.createElement("div"));w.className="w";
@@ -27,22 +27,22 @@ $("sweep").animate([{transform:"translateX(-400%) rotate(14deg)",offset:0},{tran
 play("in",{vol:.9,fade:.05});await wait(4.83)}
 // Phones may refuse to start sound on their own; a tap then carries on from the same place.
 function start(v){v.play().catch(()=>{$("again").hidden=false;$("again").onclick=()=>{$("again").hidden=true;v.play()}})}
-for(const v of [cold,main]){v.onwaiting=()=>$("wait").hidden=false;v.onplaying=v.oncanplay=()=>$("wait").hidden=true;
+for(const v of [main]){v.onwaiting=()=>$("wait").hidden=false;v.onplaying=v.oncanplay=()=>$("wait").hidden=true;
 v.onerror=()=>{$("wait").hidden=true;$("again").hidden=false;$("again").textContent="Couldn’t load. Tap to retry";$("again").onclick=()=>location.reload()}}
-async function intermission(){show("intro");await intro();cold.hidden=true;main.hidden=false;show("film");start(main)}
+async function intermission(){show("intro");await intro();show("film");start(main)}
 $("open").onclick=()=>show("letter");
 $("begin").onclick=()=>{$("begin").disabled=true;
 // unlock both sounds during the tap, as iPhone requires
 for(const m of [sting,main]){m.muted=true;m.play().then(()=>{m.pause();m.currentTime=0;m.muted=false}).catch(()=>m.muted=false)}
-show("film");start(cold);cold.onended=intermission};
-document.addEventListener("visibilitychange",()=>{if(document.hidden)[cold,main,sting].forEach(m=>{m.was=!m.paused&&!m.ended;m.pause()});else [cold,main,sting].forEach(m=>m.was&&m.play().catch(()=>{}))});
+intermission()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)[main,sting].forEach(m=>{m.was=!m.paused&&!m.ended;m.pause()});else [main,sting].forEach(m=>m.was&&m.play().catch(()=>{}))});
 main.onended=()=>finale();
 new Image().src="garden-bg.jpg";
 async function finale(){
-show("closing");await wait(6);
+show("closing");await wait(7);
 show("post");await wait(4.5); // the pause that feels like the end
 const p=$("ps");
-for(const [text,hold] of [["Wait...",1.6],["You thought that was all?",2.2],["We’ve only turned the page.",2.8]]){
+for(const [text,hold] of [["Wait...",2.2],["You thought that was all?",3],["We’ve only turned the page.",3.8]]){
 p.textContent=text;p.style.opacity=1;await wait(.8+hold);p.style.opacity=0;await wait(1)}
 show("dawn");await wait(1);
 for(let i=0;i<16;i++){const d=document.createElement("i");d.style.cssText=`left:${6+(i*37)%88}%;--s:${5+(i*7)%9}px;animation-delay:${(i*.28).toFixed(2)}s;animation-duration:${6+i%4}s`;$("lights").append(d)}
